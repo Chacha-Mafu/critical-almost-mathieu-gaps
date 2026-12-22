@@ -1,0 +1,1486 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Explicit lower bounds for the spectral gaps of the critical almost Mathieu operator},pdfauthor={Yiran Lv}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spec}{\sigma}
+\newcommand{\smin}{s_{\min}}
+\newcommand{\DirSign}{\mathsf{L}}
+\newcommand{\htlow}{H_*}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\normT}[1]{\|#1\|_{\T}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Explicit lower bounds for the spectral gaps\\
+of the critical almost Mathieu operator}
+\author{Yiran Lv}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every irrational frequency and every nonzero gap label, we give
+explicit positive lower bounds for the logarithmic height and the
+energy width of the corresponding gap of the critical almost Mathieu
+operator. The proof gives a finite-matrix approach to the critical
+Dry Ten Martini problem. A monotonicity formula for the extrema of
+finite characteristic polynomials transfers a two-site resonance
+estimate to critical coupling. An expansion of Dirichlet determinants
+in terms of tridiagonal matrices with sine off-diagonal entries then
+bounds the distance from a point of positive logarithmic potential
+to the spectrum. If the arithmetic means of the partial quotients
+are bounded, the gap widths decay subexponentially in the absolute
+value of the label.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+47B36, 81Q10, 11J70.
+
+\noindent\textbf{Keywords.}
+Almost Mathieu operator, Dry Ten Martini problem, spectral gaps,
+logarithmic potential, continued fractions.
+
+\section{Introduction}
+
+For $\alpha\in\R\setminus\Q$, $\theta\in\T=\R/\Z$ and $\lambda>0$,
+consider the operator on $\ell^2(\Z)$ given by
+\begin{equation}\label{eq:amo}
+ (\HH_{\lambda,\alpha,\theta}f)_n
+ =f_{n-1}+f_{n+1}+2\lambda\cos(2\pi(\theta+n\alpha))f_n .
+\end{equation}
+Its spectrum $\Sigma_{\lambda,\alpha}$ is independent of $\theta$
+by translation covariance, density of the irrational orbit and norm
+continuity in $\theta$. The density of states measure is defined by
+\[
+ \int f\,d\nu_{\lambda,\alpha}
+ =\int_0^1\langle\delta_0,f(\HH_{\lambda,\alpha,\theta})\delta_0\rangle
+ \,d\theta
+\]
+for continuous $f$. Its integrated density of states (IDS) and logarithmic potential are
+\[
+ N_{\lambda,\alpha}(E)=\nu_{\lambda,\alpha}((-\infty,E]),\qquad
+ G_{\lambda,\alpha}(z)=\int\log|z-t|\,d\nu_{\lambda,\alpha}(t).
+\]
+We omit the coupling subscript at $\lambda=1$. All logarithms are natural.
+
+Avila and Jitomirskaya~\cite{AJ} proved that $\Sigma_{\lambda,\alpha}$
+is a Cantor set. The gap labelling theorem gives
+$N_{\lambda,\alpha}(E)=\{m\alpha\}$ on each bounded component of
+$\R\setminus\Sigma_{\lambda,\alpha}$ for some $m\in\Z\setminus\{0\}$,
+where $\{t\}$ denotes the fractional part of $t$
+(see~\cite[Sections 1 and 6]{DF}). The Dry Ten Martini problem asks whether
+each of these labels occurs on a nonempty open interval. Avila, You,
+and Zhou~\cite{AYZ} proved gap opening in the noncritical case.
+Borgnia and Faust~\cite{BF} proved the critical case by establishing
+monotonicity of the maximum logarithmic potential in a gap as the
+coupling increases.
+
+We study the size of the critical gap at a prescribed label. For
+$0<\lambda<1$ and Diophantine frequency, Leguil, You, Zhao, and
+Zhou~\cite{LYZZ} obtained exponential bounds on the gap widths.
+At critical coupling, Figueras and Puig~\cite{FP} obtained rigorous
+bounds for individual gaps by computer-assisted methods. Our bounds
+below are explicit for every pair $(\alpha,m)$. They can be very small,
+even for a fixed label of a quadratic irrational.
+
+\subsection{Main results}
+
+Write $\normT{t}=\dist(t,\Z)$. For $m\ne0$ and a frequency $\beta$,
+set
+\begin{equation}\label{eq:heightformula}
+\begin{gathered}
+ p=|m|,\qquad d=\min_{1\le k\le3p}\normT{k\beta},\qquad
+ \gamma=\normT{m\beta},\\
+ \htlow(\beta,m)=
+ \frac{(d\gamma/1000)^p}
+ {\pi\ee\,7^{p-1}\displaystyle\prod_{k=1}^{p-1}|\sin(\pi k\beta)|^2}.
+\end{gathered}
+\end{equation}
+We use this expression for irrational $\beta$ and for reduced
+$\beta=P/Q$ with $Q>3p$. Empty products equal one.
+
+\begin{mainthm}\label{thm:A}
+For every $\alpha\in\R\setminus\Q$ and every $m\in\Z\setminus\{0\}$
+there is a unique bounded component $(E_m^-,E_m^+)$ of
+$\R\setminus\Sigma_\alpha$ such that
+\[
+ N_\alpha(E)=\{m\alpha\}\qquad (E_m^-\le E\le E_m^+).
+\]
+Its logarithmic height satisfies
+\begin{equation}\label{eq:height}
+ h_m:=\max_{E_m^-\le E\le E_m^+}G_\alpha(E)
+ \ \ge\ \htlow(\alpha,m)>0 .
+\end{equation}
+\end{mainthm}
+
+Write $\{\alpha\}=[0;a_1,a_2,\ldots]$ and let $q_n$ be the convergent
+denominators, with $q_{-1}=0$, $q_0=1$. For $0<H\le1$ set
+\begin{equation}\label{eq:stopping}
+ L=\left\lceil\frac{8\log 2}{H}\right\rceil,\qquad
+ N=\min\{n:q_n\ge112/H\},\qquad S_n=\sum_{k=1}^n a_k .
+\end{equation}
+The next result applies at any real point of positive logarithmic
+potential. Its hypotheses make no reference to an open gap.
+
+\begin{mainthm}\label{thm:B}
+Let $\alpha\in\R\setminus\Q$, $c\in\R$ and $0<H\le1$. If
+$G_\alpha(c)\ge H$, then
+\begin{align}
+ 2\dist(c,\Sigma_\alpha)
+ &\ge \frac{H^4}{4}
+ \exp\left(-4\sum_{k=1}^{L-1}\frac{1}{k|\sin(\pi k\alpha)|}\right),
+ \label{eq:directwidth}\\
+ 2\dist(c,\Sigma_\alpha)
+ &\ge \frac{H^4}{4}\exp(-56 S_N)\ge \exp(-60 S_N).
+ \label{eq:cfwidth}
+\end{align}
+\end{mainthm}
+
+In particular, let $W_m=E_m^+-E_m^-$. At a maximum point $c$ in
+Theorem~\ref{thm:A} we have
+\[
+ W_m=(c-E_m^-)+(E_m^+-c)\ge 2\dist(c,\Sigma_\alpha).
+\]
+Taking $H=\min\{1,\htlow(\alpha,m)\}$ in
+\eqref{eq:directwidth} and~\eqref{eq:cfwidth} gives two explicit
+lower bounds for $W_m$. Both estimates hold for every
+$0<H\le\min\{1,h_m\}$.
+
+\begin{mainthm}\label{thm:C}
+Suppose that $S_n\le Kn$ for all $n\ge1$. Then
+\begin{equation}\label{eq:power}
+ W_m\ge \ee^{-180K}
+ \left(\frac{\min\{1,h_m\}}{112}\right)^{120K/\log 2}
+ \qquad(m\ne0)
+\end{equation}
+and
+\begin{equation}\label{eq:limit}
+ \lim_{|m|\to\infty}\frac{\log W_m}{|m|}=0 .
+\end{equation}
+\end{mainthm}
+
+The hypothesis allows unbounded partial quotients. For instance,
+taking $a_{2^j}=j+1$ for $j\ge1$ and all other partial quotients
+equal to one gives $S_n=n+O((\log n)^2)$. The widths tend to zero
+because the gaps are disjoint and contained in $[-4,4]$.
+
+\subsection{Outline of the proof}
+
+We first find $c\in\R$ with
+\begin{equation}\label{eq:target}
+ N_\alpha(c)=\{m\alpha\},\qquad G_\alpha(c)\ge\htlow(\alpha,m).
+\end{equation}
+For a reduced approximant $P/Q$ we follow the maximum of the absolute
+value of a characteristic polynomial between its $j$th and $(j+1)$st
+roots, where $j=mP\bmod Q$. If $L_j$ is the logarithm of this maximum
+divided by $Q$, we prove that
+\[
+ 0\le\lambda L_j'(\lambda)\le1 .
+\]
+The proof in Section~\ref{sec:mono} adapts the magnetic balance identity of
+Borgnia and Faust~\cite[Section 4 and Appendix B]{BF} to the finite
+Weyl basis. The index $j$ is defined even when the corresponding
+periodic spectral gap has not been shown to be open.
+The weak-coupling estimate in Section~\ref{sec:seed} gives
+$L_j(d\gamma/1000)\ge\htlow(P/Q,m)$. The root count and truncation of the logarithmic kernel
+give~\eqref{eq:target} in Section~\ref{sec:label}.
+
+For the second part, let $D_n(z,\theta)$ be the monic Dirichlet
+determinant of the critical operator on $[0,n-1]\cap\Z$. Set $D_0=1$ and
+\[
+ M_n=\sup_{x\in\Sigma_\alpha,\,\theta\in\T}|D_n(x,\theta)|,\qquad
+ \cM(y)=\sum_{n\ge0}M_n y^n .
+\]
+Expanding $D_n(z,\theta)$ about a nearest spectral point amounts to
+deleting sites and taking a product of determinants on the remaining
+intervals. This gives
+\[
+ G_\alpha(c)\ge H\quad\Longrightarrow\quad
+ \dist(c,\Sigma_\alpha)\ge\frac{1}{\ee^{-H}\cM(\ee^{-H})}.
+\]
+The identities in Section~\ref{sec:expand} bound $M_n$ by shifted sine products.
+Sections~\ref{sec:dist} and~\ref{sec:cf} give the two estimates in
+Theorem~\ref{thm:B}. Applying either one to~\eqref{eq:target}
+proves Theorem~\ref{thm:A}. In particular, the argument also proves
+that $G_\alpha$ vanishes on the critical spectrum. Only the proof
+of~\eqref{eq:limit} in Section~\ref{sec:subexp} uses the subcritical gap estimate of~\cite{LYZZ}.
+
+\section{Finite matrices and the density of states}\label{sec:dos}
+
+Write $e(t)=\exp(2\pi\ii t)$ and $v(t)=2\cos(2\pi t)$. Fix a reduced
+$\beta=P/Q$ with $Q\ge3$. On the standard basis of $\C^Q$ set
+\[
+ Ue_k=e(k\beta+1/(4Q))e_k,\qquad
+ Ve_k=e_{k+1}\ (0\le k<Q-1),\qquad Ve_{Q-1}=-\ii e_0.
+\]
+Thus $UV=e(\beta)VU$, $U^Q=\ii I$ and $V^Q=-\ii I$. Define
+\begin{equation}\label{eq:finite}
+ K_\lambda(t)=\ee^{\ii t}U+\ee^{-\ii t}U^*+\lambda(V+V^*),
+ \qquad K_\lambda=K_\lambda(0),\qquad
+ P_\lambda(z)=\det(zI-K_\lambda).
+\end{equation}
+The frequency and dimension in $P_\lambda$ will be clear from the
+matrix in use. We use $\|\cdot\|$ for the Euclidean norm and the
+induced operator norm.
+
+A form of the Chambers formula gives
+\begin{equation}\label{eq:chambers}
+ \det(zI-K_\lambda(t))=P_\lambda(z)+2\sin(Qt).
+\end{equation}
+Indeed, conjugation by $V$ gives invariance under $t\mapsto t+2\pi P/Q$.
+Only Fourier modes $0,\pm Q$ can occur. The coefficient of
+$\ee^{\ii Qt}$ is $(-1)^Q\det U=-\ii$ since $Q+P(Q-1)$ is odd,
+and that of $\ee^{-\ii Qt}$ is $\ii$. For related formulas at
+rational frequency see Jitomirskaya, Konstantinov, and
+Krasovsky~\cite{JKK}.
+
+\begin{lemma}\label{lem:dos}
+Let $0<\lambda\le1$ and $\alpha$ be irrational.
+\begin{itemize}
+\item[(i)] As $P/Q\to\alpha$ through reduced fractions, the normalized
+eigenvalue measures of $K_\lambda(t)$ converge weakly to
+$\nu_{\lambda,\alpha}$, uniformly in $t$ against each continuous
+test function on $[-4,4]$.
+\item[(ii)] The measure $\nu_{\lambda,\alpha}$ has support
+$\Sigma_{\lambda,\alpha}$ and no atoms. The function
+$G_{\lambda,\alpha}$ is nonnegative on $\C$.
+\item[(iii)] For $z\in\C\setminus\R$,
+\begin{equation}\label{eq:dirlimit}
+ \lim_{n\to\infty}\frac1n\int_0^1\log|D_n(z,\theta)|\,d\theta
+ =G_\alpha(z).
+\end{equation}
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+On the full line let $(Uf)_k=f_{k+1}$ and
+$(Vf)_k=e(\theta+k\alpha)f_k$. Then $UV=e(\alpha)VU$ and
+$\HH_{\lambda,\alpha,\theta}=U+U^*+\lambda(V+V^*)$.
+The phase average of the zeroth diagonal entry of $U^aV^b$ is
+$\mathbf1_{\{a=b=0\}}$. In the finite representation
+$Q^{-1}\Tr(U^aV^b)=0$ unless $Q$ divides both $a$ and $b$, by
+conjugation with $U$ and $V$. For a fixed power $k<Q$ the normalized
+trace of $K_\lambda(t)^k$ therefore selects exactly the constant
+term. Its coefficient is independent of $t$ and is a Laurent
+polynomial in $e(\beta)$. This proves (i) by polynomial approximation.
+
+If an open interval has zero density of states measure, take a
+nonnegative continuous $f$ supported there. The continuous nonnegative
+function $\langle\delta_0,f(\HH_{\lambda,\alpha,\theta})\delta_0\rangle$
+has integral zero. Covariance gives zero on every diagonal entry
+for every phase. Positivity gives $f(\HH_{\lambda,\alpha,\theta})=0$.
+The spectral theorem now yields the support assertion.
+
+Set
+\[
+ \cG_{Q,\lambda}(z)=\frac1{2\pi Q}\int_0^{2\pi}
+       \log|\det(zI-K_\lambda(t))|\,dt .
+\]
+Multiplication by $\ee^{\ii Qt}$ in~\eqref{eq:chambers} gives a
+polynomial in $\ee^{\ii t}$ with constant coefficient of modulus one.
+Jensen's formula gives $\cG_{Q,\lambda}\ge0$. For nonreal $z$, (i)
+gives $G_{\lambda,\alpha}(z)=\lim_{Q\to\infty}\cG_{Q,\lambda}(z)\ge0$.
+For real $x$, the kernels $\log|x+\ii y-t|$ decrease to $\log|x-t|$
+as $y\downarrow0$ and are bounded above on the support for $0<y\le1$.
+Thus $G_{\lambda,\alpha}(x)\ge0$. An atom at $x$ would give
+$G_{\lambda,\alpha}(x)=-\infty$.
+
+Finally, for the Dirichlet restriction $\HH^{(n)}$ at coupling one,
+each diagonal entry of its $k$th power agrees with the full-line
+entry except within $k$ sites of the boundary. In particular,
+\[
+ \left|\Tr((\HH^{(n)})^k)-
+ \sum_{j=0}^{n-1}\langle\delta_j,\HH_{1,\alpha,\theta}^k\delta_j\rangle\right|
+ \le 4k\,4^k .
+\]
+Dividing by $n$ and integrating in $\theta$ gives an error at most
+$4k\,4^k/n$ from $\int t^k\,d\nu_\alpha(t)$. The averaged normalized
+eigenvalue measures converge weakly to $\nu_\alpha$. Applying this
+to the continuous kernel $\log|z-t|$ on $[-4,4]$ proves~\eqref{eq:dirlimit}.
+\end{proof}
+
+Both $\cG_{Q,\lambda}$ and $G_{\lambda,\alpha}$ are logarithmic
+potentials of probability measures. We record a common estimate.
+
+\begin{lemma}\label{lem:circle}
+Let $g(z)=\int\log|z-t|\,d\mu(t)\ge0$ for a compactly supported
+probability measure on $\R$. If $(c-r,c+r)$ misses $\supp\mu$ and
+$0<r\le b$ with $b>1$, then
+\[
+ g(c)\ge\frac{2r\log b}{\pi b}.
+\]
+\end{lemma}
+\begin{proof}
+Since $g(x+\ii b)\ge\log b$, the half-plane Harnack inequality
+on the vertical line through $x$ gives
+$g(x+\ii y)\ge (y/b)g(x+\ii b)\ge y\log b/b$ for $0<y\le b$.
+By reflection and the mean value property, for $0<R<r$,
+\[
+ g(c)=\frac1{2\pi}\int_0^{2\pi}g(c+R\ee^{\ii t})\,dt
+ \ge\frac{R\log b}{2\pi b}\int_0^{2\pi}|\sin t|\,dt
+ =\frac{2R\log b}{\pi b}.
+\]
+Let $R\uparrow r$.
+\end{proof}
+
+\section{Monotonicity between consecutive roots}\label{sec:mono}
+
+For $\lambda>0$ the eigenvalues $e_1<\cdots<e_Q$ of $K_\lambda$
+are simple. Indeed, the difference equation has real coefficients
+after the boundary phase is placed in the Floquet condition. The
+period transfer matrix is real and the prescribed multiplier is
+nonreal, so its eigenspace has dimension at most one. For
+$1\le j<Q$, define
+\begin{equation}\label{eq:peakdef}
+ c_j(\lambda)=\mathop{\rm arg\,max}_{e_j<E<e_{j+1}}|P_\lambda(E)|,
+ \qquad L_j(\lambda)=Q^{-1}\log|P_\lambda(c_j(\lambda))|.
+\end{equation}
+The logarithmic derivative $\sum_k(E-e_k)^{-1}$ decreases strictly
+from $+\infty$ to $-\infty$ on this interval. Its unique zero
+$c_j(\lambda)$ depends analytically on $\lambda$ by the implicit
+function theorem.
+
+\subsection{A commutator on the finite Weyl basis}
+
+On the matrix space use $\tau=Q^{-1}\Tr$ and
+$\langle v,w\rangle=\tau(v^*w)$. Set $K=K_\lambda$ and
+\[
+ Sw=\tfrac12(Kw+wK),\qquad Tw=\tfrac12(Kw-wK).
+\]
+These maps are self-adjoint. The matrices
+$W_{a,b}=\exp(-\pi\ii\beta ab)U^aV^b$, with $a,b$ running over
+representatives modulo $Q$, form an orthonormal basis by the trace
+calculation in Lemma~\ref{lem:dos}. Write $|a|_Q=\dist(a,Q\Z)$.
+Define the diagonal operator $\DirSign{}$ and the projection $\Pi_0$ by
+\[
+ \DirSign{}W_{a,b}=\sgn(|a|_Q-|b|_Q)W_{a,b},\qquad \Pi_0w=\tau(w)I .
+\]
+Here $\sgn(0)=0$. The operator $C=(\mathrm{Id}-\DirSign{}-\Pi_0)/2$ satisfies
+\begin{equation}\label{eq:sector}
+ 0\le C\le\mathrm{Id},\qquad C(I)=0,\qquad C(K)=\lambda(V+V^*).
+\end{equation}
+
+\begin{lemma}\label{lem:balance}
+If $Tv=Tw=0$ and $\tau(v)=\tau(w)=0$, then
+$\langle w,[C,S]v\rangle=0$.
+\end{lemma}
+
+\begin{proof}
+We keep track of boundary phases by allowing $U^Q=\ee^{\ii\phi}I$,
+$V^Q=\ee^{\ii\psi}I$ in this calculation. For
+$v_{a,b}=\langle W_{a,b},v\rangle$ we have
+\[
+ v_{a+Q,b}=(-1)^{Pb}\ee^{-\ii\phi}v_{a,b},\qquad
+ v_{a,b+Q}=(-1)^{Pa}\ee^{-\ii\psi}v_{a,b}.
+\]
+Write $C_k=\cos(\pi k\beta)$, $S_k=\sin(\pi k\beta)$.
+The product law $W_{a,b}W_{c,d}=\ee^{\pi\ii\beta(ad-bc)}W_{a+c,b+d}$
+gives
+\begin{align*}
+ (Sv)_{a,b}&=C_b(v_{a-1,b}+v_{a+1,b})
+                 +\lambda C_a(v_{a,b-1}+v_{a,b+1}),\\
+ (Tv)_{a,b}&=\ii S_b(v_{a-1,b}-v_{a+1,b})
+                 -\ii\lambda S_a(v_{a,b-1}-v_{a,b+1}).
+\end{align*}
+Let $\Pi$ project onto $|a|_Q=|b|_Q$. A single step changes
+$|a|_Q-|b|_Q$ by at most one. Thus $\DirSign{}$ is constant across
+any edge with both ends off these diagonals, and
+\[
+ [\DirSign{},S]=\DirSign{}S\Pi-\Pi S\DirSign{} .
+\]
+The trace assumptions eliminate $[\Pi_0,S]$ in the inner product
+and eliminate the origin in $\Pi S\DirSign{}$. It suffices to prove
+$\langle \Pi S\DirSign{}w,v\rangle=\langle w,\Pi S\DirSign{}v\rangle$.
+
+At $(a,b)=(\varepsilon l,\delta l)$ with $\varepsilon,\delta=\pm1$
+and $0<l<Q/2$, set
+\[
+ I_h=v_{a-\varepsilon,b},\quad O_h=v_{a+\varepsilon,b},\quad
+ I_v=v_{a,b-\delta},\quad O_v=v_{a,b+\delta}.
+\]
+Since $S_l\ne0$, the equation $(Tv)_{a,b}=0$ gives
+\begin{equation}\label{eq:outward}
+ I_h-O_h=\lambda(I_v-O_v).
+\end{equation}
+When $l+1\le Q/2$,
+$(S\DirSign{}v)_{a,b}=C_l(-I_h+O_h+\lambda I_v-\lambda O_v)=0$.
+For even $Q$ the remaining intersection $l=Q/2$ has $C_l=0$
+since $P$ is odd.
+
+For $Q=2r+1$ and $l=r$, both outward neighbors lie on a diagonal
+after reduction modulo $Q$. Their $\DirSign{}$-weights vanish. By~\eqref{eq:outward},
+\[
+ (S\DirSign{}v)_{a,b}=C_r(-I_h+\lambda I_v)=C_r(-O_h+\lambda O_v).
+\]
+Let $\Pi_c$ project onto the four points $(\pm r,\pm r)$, and
+write $S=S_h+S_v$ for the horizontal and vertical terms above,
+including $\lambda$ in $S_v$. Precisely the two outward neighbors
+belong to these four points. Hence
+\[
+ \Pi_c S\DirSign{}v=\Pi_c(-S_h+S_v)\Pi_c v .
+\]
+The two parts of $S$ are self-adjoint, including their boundary
+phases. The compression on the right is self-adjoint and the same
+formula holds for $w$. This proves the required cancellation,
+also for $Q=3$.
+\end{proof}
+
+\begin{proposition}\label{prop:mono}
+For every reduced $P/Q$ with $Q\ge3$, $1\le j<Q$ and $\lambda>0$,
+let $R=(c_j(\lambda)I-K_\lambda)^{-1}$. Then
+\begin{equation}\label{eq:quotient}
+ \lambda L_j'(\lambda)=\frac{\langle R,CR\rangle}{\tau(R^2)}
+ \in[0,1].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $c=c_j(\lambda)$ and $\rho=\tau(R^2)>0$. The critical point
+equation gives $\tau(R)=0$. Apply Lemma~\ref{lem:balance} to
+$w=R$ and $v=R^2-\rho I$, both traceless and commuting with $K$.
+Since $Sw=cR-I$ and $Sv=cR^2-R-\rho K$, we obtain
+\[
+ \begin{aligned}
+ 0&=\langle R,cC(R^2)-C(R)-\rho C(K)\rangle
+      -\langle cR-I,C(R^2)\rangle\\
+  &=-\langle R,CR\rangle-\rho\,\tau(R\,C(K)).
+ \end{aligned}
+\]
+Differentiating the logarithm in~\eqref{eq:peakdef} and
+using~\eqref{eq:sector} gives
+\[
+ \lambda L_j'=\lambda c_j'\tau(R)-\tau(R\,C(K))
+              =\frac{\langle R,CR\rangle}{\rho}.
+\]
+The bounds follow from $0\le C\le\mathrm{Id}$.
+\end{proof}
+
+\subsection{The critical tridiagonal matrix}
+
+For any real $\beta$ let $J_n(\beta)$ be the $n$ by $n$
+zero-diagonal Jacobi matrix with consecutive off-diagonal entries
+$2\sin(\pi k\beta)$, $1\le k<n$. At $\beta=P/Q$ we have
+\begin{equation}\label{eq:chiral}
+ P_1(E)=\det(EI-J_Q(P/Q)).
+\end{equation}
+Indeed, set $a_k=-\ii\exp(\pi\ii k\beta)$, $0\le k<Q$.
+Choose $|t_0|=1$ and $t_k=1$ for $k\ne0$ so that
+$\prod_{k=0}^{Q-1}t_ka_k=\ii$. On cyclic indices define
+\[
+ (\widetilde U f)_k=t_ka_k f_{k-1},\qquad
+ (\widetilde V f)_k=t_k\overline{a_k} f_{k-1}.
+\]
+We have $a_k^2/a_{k-1}^2=e(\beta)$ even at $k=0$, and
+$\prod_k(\overline{a_k}/a_k)=(-1)^{Q+P(Q-1)}=-1$.
+The new pair has the same commutation relation and the same $Q$th
+powers as $U,V$. Iterating $\widetilde V$ on an eigenvector of
+$\widetilde U$ gives all $Q$ distinct eigenvalues of $\widetilde U$.
+Starting with a unit vector for the eigenvalue $e(1/(4Q))$ gives
+the basis in~\eqref{eq:finite}. In $\widetilde U+\widetilde V$
+the coefficient at $k=0$ vanishes, and the remaining coefficients
+are $2\sin(\pi k\beta)$. Adding the adjoint proves~\eqref{eq:chiral}.
+
+\section{An explicit weak-coupling estimate}\label{sec:seed}
+
+Weak-coupling gap opening for a fixed label goes back to
+Helffer, Kerdelhu\'e, and Sj\"ostrand~\cite{HKS}.
+Here we need an explicit coupling and an estimate for the finite
+polynomial at that coupling. Fix $m\ne0$ and $\beta=P/Q$ reduced
+with $Q>3p$, where $p,d,\gamma$ are as in~\eqref{eq:heightformula}.
+Write
+\begin{equation}\label{eq:seedpar}
+\begin{gathered}
+ s=\{m\beta\},\quad \varepsilon=\sgn m,\quad
+ t_0=(1-s)/2,\quad E_0=v(t_0),\quad a=d/8,\quad D=d\gamma/8,\\
+ \rho_k=|\sin(\pi k\beta)|,\qquad
+ S=\prod_{k=1}^{p-1}\rho_k,\qquad T=\prod_{k=p}^{2p}\rho_k,\\
+ \lambda_*=\frac{d\gamma}{1000}=\frac{D}{125},\qquad
+ b_\lambda=\frac{\lambda^p}{7^{p-1}S^2}.
+\end{gathered}
+\end{equation}
+Throughout this section $0<\lambda\le\lambda_*$. Our first aim is a
+single energy $E_\lambda$ at distance at least $b_\lambda/2$ from
+the spectrum of $K_\lambda(t)$ for every $t$.
+
+\subsection{Pairs of sites}
+
+The diagonal entries of $K_\lambda(t)$ are $v(\theta+n\beta)$ with
+$\theta=1/(4Q)+t/(2\pi)$. Call a site resonant if its phase is
+in one of the two closed arcs of radius $a$ centered at $t_0$ and
+$-t_0$. The centers are at distance $\gamma\ge d$, so the arcs
+are disjoint. Since $t_0+m\beta=-t_0\bmod1$, translation by $m$
+pairs the sites of the first arc bijectively with those of the second.
+Two distinct sites of the first arc have cyclic distance greater
+than $3p$, since otherwise $\normT{k\beta}\le2a<d$ for some
+$1\le k\le3p$.
+
+Number the sites locally in direction $\varepsilon$, with the first
+site of each pair at $0$ and its partner at $p$. The blocks
+$[-p,2p]\cap\Z$ are disjoint, even if two successive blocks have
+adjacent endpoints. Cut every edge leaving a block at either end.
+When $Q=3p+1$ and a block fills the cycle, cut the edge joining its
+two ends. On each resulting open chain a diagonal unitary removes
+all hopping phases.
+
+For a phase $u$ outside both arcs, the distances to their centers
+are at least $a$ and sum to at least $\gamma$. Their product is at
+least $a(\gamma-a)$, as follows by subtracting $a$ from each distance
+and multiplying. Hence
+\begin{equation}\label{eq:nonres}
+ |v(u)-E_0|=4|\sin\pi(u-t_0)\sin\pi(u+t_0)|
+ \ge 16a(\gamma-a)\ge14D .
+\end{equation}
+For $|E-E_0|\le D$, denote by $B$ the compression of $K_\lambda(t)-EI$
+to the nonresonant sites, and by $B_0$ its counterpart after the
+cuts, including sites outside the blocks. The hopping norm is at
+most $2\lambda$, so
+\begin{equation}\label{eq:Binv}
+ \|B^{-1}\|,\ \|B_0^{-1}\|\le\frac1{D-2\lambda},
+ \qquad 2\lambda/D\le 2/125.
+\end{equation}
+
+\subsection{An energy defined on an open chain}
+
+To define $E_\lambda$ independently of $t$, consider the open chain
+on $[-p,2p]\cap\Z$ with hopping $\lambda$ and diagonal
+$v(t_0+u+\varepsilon k\beta)-E$, where $|u|\le a$.
+Write its matrix in the decomposition $\{0,p\}\cup\{0,p\}^c$ as
+\[
+ \begin{pmatrix} A_{\rm dir}&W\\ W^*&V+K'\end{pmatrix},\qquad
+ V=\operatorname{diag}\big(v(t_0+u+\varepsilon k\beta)-E\big)_{k\ne0,p},
+ \qquad \|K'\|,\|W\|\le2\lambda .
+\]
+The complement here is taken within the open chain. Let $A(u,E)$
+be the entry at $0$ of $A_{\rm dir}-W(V+K')^{-1}W^*$.
+Reflection $k\mapsto p-k$ replaces $u$ by $-u$ since $v$ is even
+and $t_0+m\beta=-t_0\bmod1$. The other diagonal entry is $A(-u,E)$.
+
+\begin{lemma}\label{lem:energy}
+There exists a unique $E_\lambda\in[E_0-D,E_0+D]$ with
+$A(0,E_\lambda)=0$. It depends continuously on $\lambda$, tends
+to $E_0$ as $\lambda\downarrow0$, and satisfies
+\begin{equation}\label{eq:derivA}
+ 5\pi\gamma\le-\partial_u A(u,E_\lambda)\le6\pi^2\gamma
+ \qquad (|u|\le a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $-p\le k\le2p$, $k\ne0,p$, both $\rho_k$ and $\rho_{k-p}$
+are at least $2d$. At least one is at least $\gamma$, since
+$\normT{k\beta}+\normT{(k-p)\beta}\ge\gamma$. The sine factors
+in $|v(t_0+u+\varepsilon k\beta)-E_0|/4$ are
+$|\sin\pi(u+\varepsilon k\beta)|$ and
+$|\sin\pi(u+\varepsilon(k-p)\beta)|$. Each differs from its value at
+zero by at most $\pi d/8$, a relative change at most $\pi/16$.
+Also $D/(\rho_k\rho_{k-p})\le1/16$. Thus for $V_k=V_{kk}$,
+\begin{equation}\label{eq:V}
+ \frac{12}{5}\rho_k\rho_{k-p}\le |V_k|
+ \le6\rho_k\rho_{k-p},\qquad
+ \frac{|\partial_u V_k|}{|V_k|}\le\frac{3\pi}{d}.
+\end{equation}
+Indeed, $4(1-\pi/16)^2-1/16>12/5$ and
+$4(1+\pi/16)^2+1/16<6$. The differentiated sine product has
+absolute value at most $4\pi(1+\pi/16)(\rho_k+\rho_{k-p})$,
+including the factor $4$.
+
+In particular $|V_k|\ge D$. Writing $V'=\partial_u V$, we have
+\[
+ (V+K')^{-1}V'(V+K')^{-1}
+ =(I+V^{-1}K')^{-1}V^{-1}V'V^{-1}(I+K'V^{-1})^{-1}.
+\]
+By~\eqref{eq:V}, $\|V^{-1}V'V^{-1}\|\le3\pi/(dD)$. Therefore
+\begin{align}
+ |A(u,E)-v(t_0+u)+E|
+ &\le \frac{4\lambda^2}{D-2\lambda}<D/2,\label{eq:Ashift}\\
+ |\partial_u A(u,E)-v'(t_0+u)|
+ &\le\frac{12\pi\lambda^2}{dD(1-2\lambda/D)^2}<\pi\gamma .
+ \label{eq:Aslope}
+\end{align}
+The last inequality uses $D/d=\gamma/8$ and $\lambda/D\le1/125$.
+Now $A(0,E_0-D)>0>A(0,E_0+D)$ and
+\[
+ \partial_E A(0,E)=-1-\big(W(V+K')^{-2}W^*\big)_{00}\le-1.
+\]
+This proves existence, uniqueness and continuity. By~\eqref{eq:Ashift},
+$|E_\lambda-E_0|\le4\lambda^2/(D-2\lambda)$.
+
+Finally $s-2u\in(0,1)$ and
+$3\gamma/4\le\normT{s-2u}\le5\gamma/4$. Consequently
+\[
+ 6\pi\gamma\le -v'(t_0+u)=4\pi\sin\pi(s-2u)
+ \le 5\pi^2\gamma .
+\]
+Combining this with~\eqref{eq:Aslope} proves~\eqref{eq:derivA}.
+\end{proof}
+
+\subsection{The coupling within a pair and the error across cuts}
+
+For each nonresonant subinterval $I$ of the open chain,
+write $B_I=(V+K')_I$. By~\eqref{eq:V},
+$\|V_I^{-1}K'_I\|\le2\lambda/D$. Thus the singular values of
+$\mathrm{Id}+V_I^{-1}K'_I$ lie between $1-2\lambda/D$ and
+$1+2\lambda/D$.
+Since $(12/5)(1-2/125)>2$ and $6(1+2/125)<7$,
+\begin{equation}\label{eq:detlocal}
+ \prod_{k\in I}2\rho_k\rho_{k-p}
+ \le |\det B_I|\le\prod_{k\in I}7\rho_k\rho_{k-p}.
+\end{equation}
+For an interval of length $l\ge1$ the corner entry of $B_I^{-1}$
+has modulus $\lambda^{l-1}/|\det B_I|$, since the cofactor is triangular with $l-1$ hopping entries on its diagonal.
+
+\begin{lemma}\label{lem:uniform}
+For all $t\in\R$ and $0<\lambda\le\lambda_*$,
+\begin{equation}\label{eq:uniformgap}
+ \dist(E_\lambda,\spec(K_\lambda(t)))\ge b_\lambda/2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $1\le k<p$, $\rho_k\rho_{k-p}\ge2d\gamma$. Consequently
+$7^{p-1}S^2\ge(14d\gamma)^{p-1}$ and $b_\lambda\le\lambda$.
+If there are no resonant sites, the energy from
+Lemma~\ref{lem:energy} still satisfies $|E_\lambda-E_0|\le D$.
+In this case~\eqref{eq:Binv} gives the bound $D-2\lambda>b_\lambda/2$
+for the entire matrix.
+
+Otherwise let $\cP$ be the set of resonant sites. At $E=E_\lambda$,
+write
+\[
+ K_\lambda(t)-E_\lambda I=
+ \begin{pmatrix} A_{\cP}&W_*\\ W_*^*&B\end{pmatrix},\qquad
+ A_0=A_{\cP}-W_*B_0^{-1}W_*^*,\qquad A_*=A_{\cP}-W_*B^{-1}W_*^* .
+\]
+All cut edges join nonresonant sites, and $\|W_*\|\le2\lambda$.
+The matrix $A_0$ is a direct sum of the two-site Schur complements
+above, up to diagonal unitaries.
+
+For each pair the middle interval is $[1,p-1]\cap\Z$. Its corner
+cofactor and~\eqref{eq:detlocal} give the modulus of the off-diagonal
+entry of the Schur complement as
+\[
+ \frac{\lambda^p}{|\det B_{[1,p-1]}|}
+ \ge\frac{\lambda^p}{7^{p-1}S^2}=b_\lambda .
+\]
+For $p=1$ this is the direct hopping, with empty determinant one.
+The diagonal entries $A(u,E_\lambda)$ and $A(-u,E_\lambda)$ vanish
+at $u=0$ by Lemma~\ref{lem:energy}. For $u\ne0$,~\eqref{eq:derivA}
+gives opposite signs and bounds the ratio of their absolute values
+between $1/4$ and $4$, since $6\pi/5<4$.
+If these absolute values are $u_1,u_2$ and $w=(u_1+u_2)/2$, then
+$|u_1-u_2|/2\le3w/5$. The two eigenvalues therefore give
+\[
+ \smin(A_0)\ge\inf_{w\ge0}\left(\sqrt{w^2+b_\lambda^2}
+                         -\tfrac35 w\right)=\tfrac45 b_\lambda .
+\]
+Here $\smin$ denotes the smallest singular value. The infimum is
+attained at $w=3b_\lambda/4$.
+
+Each outer interval, $[-p,-1]$ or $[p+1,2p]$, has determinant of
+modulus at least $2^p ST$ by~\eqref{eq:detlocal}. Let $F$ be the
+projection onto all endpoints of cut edges. Each row of $W_*B_0^{-1}F$
+can reach only the far end of the outer interval incident to that
+resonant site. These far ends are distinct. The corner cofactor
+bound thus gives an operator norm bound independent of the number
+of pairs,
+\[
+ \|W_*B_0^{-1}F\|\le\frac{\lambda^p}{2^pST}.
+\]
+Put $C_*=B-B_0=FC_*F$. Each row of $C_*$ has absolute sum at most
+$2\lambda$, even when two cuts meet at a single site. From
+\[
+ B^{-1}-B_0^{-1}
+ =-B_0^{-1}C_*B_0^{-1}+B_0^{-1}C_*B^{-1}C_*B_0^{-1}
+\]
+we get
+\begin{align}
+ \|A_*-A_0\|
+ &\le\left(2\lambda+\frac{4\lambda^2}{D-2\lambda}\right)
+             \left(\frac{\lambda^p}{2^pST}\right)^2
+ \le3\lambda\left(\frac{\lambda^p}{2^pST}\right)^2.
+ \label{eq:cuts}
+\end{align}
+
+We claim that $T^2\ge(d\gamma)^{p+1}$. For indices $k,k+l$ in
+$[p,2p]$ with $\normT{l\beta}\ge\gamma/2$, the larger of the two
+sine factors is at least $\gamma/2$ and the smaller is at least
+$2d$. Their product is at least $d\gamma$. If $p$ is even, then
+$\normT{(p/2)\beta}\ge\gamma/2$. Pair the first half of
+$p+1,\ldots,2p$ with the second half, leaving $\rho_p\ge2\gamma$.
+If $p$ is odd, at least one of $(p+1)/2$ and $(p-1)/2$ satisfies
+the distance condition since their sum is $p$. The first spacing
+pairs all of $p,\ldots,2p$. The second pairs $p+1,\ldots,2p-1$,
+leaving $\rho_p\rho_{2p}\ge4\gamma d$. For $p=1$ the first spacing
+works. This proves the claim in all cases.
+
+Dividing~\eqref{eq:cuts} by $b_\lambda$ gives
+\[
+ \frac{\|A_*-A_0\|}{b_\lambda}
+ \le\frac37\left(\frac74\right)^p\frac{\lambda^{p+1}}{T^2}
+ \le\frac37\left(\frac74\right)^p1000^{-p-1}<\frac1{100}.
+\]
+Finally,
+\[
+ K_\lambda(t)-E_\lambda I
+ =\begin{pmatrix}I&W_*B^{-1}\\0&I\end{pmatrix}
+  \begin{pmatrix}A_*&0\\0&B\end{pmatrix}
+  \begin{pmatrix}I&0\\B^{-1}W_*^*&I\end{pmatrix}.
+\]
+The inverses of both triangular factors have norm at most
+$1+2\lambda/(D-2\lambda)=(1-2\lambda/D)^{-1}$. Thus
+\[
+ \smin(K_\lambda(t)-E_\lambda I)
+ \ge(1-2\lambda/D)^2\min\{0.79b_\lambda,D-2\lambda\}
+ \ge b_\lambda/2 .\qedhere
+\]
+\end{proof}
+
+\section{A positive potential at the prescribed IDS value}\label{sec:label}
+
+\begin{proposition}\label{prop:seed}
+For every reduced $P/Q$ with $Q>3|m|$, let $j$ be the residue
+of $mP$ in $\{1,\ldots,Q-1\}$. Then
+\[
+ L_j(1)\ge L_j(\lambda_*)\ge\htlow(P/Q,m).
+\]
+\end{proposition}
+
+\begin{proof}
+At $t=0$ and $\lambda=0$ the phases are
+$(l+1/4)/Q$, $0\le l<Q$, in some order. The inequality
+$v(x)<E_0$ holds precisely for $t_0<x<1-t_0$ modulo one.
+Since $s=j/Q$, the scaled interval has endpoints
+$(Q-j)/2$ and $(Q+j)/2$. Both avoid the grid $\Z+1/4$,
+and exactly $j$ grid points lie between them. This computation
+also covers negative $m$. Continuity of $E_\lambda$ at zero and
+Lemma~\ref{lem:uniform} show that exactly $j$ eigenvalues of
+$K_\lambda$ lie below $E_\lambda$ for $0<\lambda\le\lambda_*$.
+
+Set $\lambda=\lambda_*$. By~\eqref{eq:uniformgap} the real
+determinants $\det(E_\lambda I-K_\lambda(t))$ have a common sign.
+Their average is $P_\lambda(E_\lambda)$ by~\eqref{eq:chambers}.
+The measure defining $\cG_{Q,\lambda}$ gives zero mass to
+$(E_\lambda-b_\lambda/2,E_\lambda+b_\lambda/2)$. By concavity
+of the logarithm and Lemma~\ref{lem:circle} with $b=\ee$,
+\[
+ L_j(\lambda)\ge\frac1Q\log|P_\lambda(E_\lambda)|
+ \ge\cG_{Q,\lambda}(E_\lambda)
+ \ge\frac{b_\lambda}{\pi\ee}=\htlow(P/Q,m).
+\]
+Proposition~\ref{prop:mono} gives the remaining inequality.
+\end{proof}
+
+The following passage to the limit also allows the root index to be
+chosen by an eigenvalue count at a different coupling.
+
+\begin{lemma}\label{lem:pass}
+Let $\beta_k=P_k/Q_k\to\alpha$ be reduced rational approximants to
+an irrational $\alpha$. For the corresponding critical matrices
+let $1\le j_k<Q_k$, $j_k/Q_k\to s\in(0,1)$ and
+$\liminf_k L_{j_k}(1)\ge h>0$. Then there exists $c\in[-4,4]$ with
+$N_\alpha(c)=s$ and $G_\alpha(c)\ge h$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_k$ be the normalized eigenvalue measure of the critical
+matrix and $x_k=c_{j_k}(1)$. Choose a subsequence $x_{k_\ell}\to c$.
+For any $\delta>0$ and sufficiently large $\ell$,
+\[
+ \mu_{k_\ell}((-\infty,c-\delta])\le j_{k_\ell}/Q_{k_\ell}
+ \le\mu_{k_\ell}((-\infty,c+\delta]).
+\]
+Lemma~\ref{lem:dos} gives $N_\alpha(c-\delta)\le s\le N_\alpha(c+\delta)$.
+Continuity yields $N_\alpha(c)=s$.
+
+For $R>0$ the kernel $f_R(x,t)=\max\{-R,\log|x-t|\}$, with
+$f_R(x,x)=-R$, is uniformly continuous on $[-4,4]^2$. Along the
+same subsequence,
+\[
+ \begin{aligned}
+ h&\le\liminf_\ell L_{j_{k_\ell}}(1)\le\limsup_\ell L_{j_{k_\ell}}(1)\\
+  &\le\lim_\ell\int f_R(x_{k_\ell},t)\,d\mu_{k_\ell}(t)
+    =\int f_R(c,t)\,d\nu_\alpha(t).
+ \end{aligned}
+\]
+The integrands decrease to $\log|c-t|$ and are bounded above by
+$\log8$. Letting $R\to\infty$ proves the result.
+\end{proof}
+
+\pagebreak[2]
+\begin{corollary}\label{cor:point}
+For each irrational $\alpha$ and each $m\ne0$ there is a real point
+satisfying~\eqref{eq:target}.
+\end{corollary}
+\begin{proof}
+For fixed $m$, eventually $Q_k>3|m|$. Take $j_k=mP_k\bmod Q_k$.
+Then $j_k/Q_k=\{m\beta_k\}\to\{m\alpha\}$ and
+\[
+ \liminf_k L_{j_k}(1)\ge\lim_k\htlow(\beta_k,m)=\htlow(\alpha,m)>0
+\]
+by Proposition~\ref{prop:seed} and continuity of the finitely many
+factors in~\eqref{eq:heightformula} at $\alpha$.
+Apply Lemma~\ref{lem:pass}.
+\end{proof}
+
+\section{Dirichlet determinants at critical coupling}\label{sec:expand}
+
+We now work at the irrational frequency $\alpha$. Write
+$u=\ee^{\pi\ii\alpha}$ and $b_k=2\sin(\pi k\alpha)=(u^k-u^{-k})/\ii$.
+The polynomials $\chi_j(X)=\det(XI-J_j(\alpha))$ satisfy
+\begin{equation}\label{eq:chi}
+ \chi_0=1,\qquad \chi_1=X,\qquad
+ X\chi_j=\chi_{j+1}+b_j^2\chi_{j-1}\quad(j\ge1).
+\end{equation}
+The matrices here have the original irrational frequency, whereas
+\eqref{eq:chiral} concerns a reduced rational frequency. Set
+\[
+ g_{n,k}=\prod_{\ell=1}^k\frac{b_{n+1-\ell}}{b_\ell}
+ \quad(0\le k\le n),\qquad
+ B_n=\sup_{t\in\T}\prod_{\ell=0}^{n-1}|2\sin\pi(t+\ell\alpha)|.
+\]
+Take $g_{n,k}=0$ for $k$ outside $[0,n]$ and $B_0=1$.
+All denominators in the product are nonzero. The two identities
+below express the Dirichlet determinants in the $\chi_j$ basis
+and bound $\chi_j$ on the spectrum.
+
+\begin{lemma}\label{lem:dir}
+For $n\ge0$, $X\in\C$ and $\theta\in\T$,
+\begin{equation}\label{eq:dir}
+ D_n(X,\theta)=\sum_{j+r+s=n}(-1)^{r+s}
+ e\left((r-s)\left(\theta+\frac{n-1}{2}\alpha\right)\right)
+ g_{j+r,r}g_{j+s,s}\chi_j(X),
+\end{equation}
+where all three indices are nonnegative integers.
+\end{lemma}
+
+\begin{proof}
+For $n=0,1$ the right-hand sides are $1$ and $X-v(\theta)$.
+For $n=2$ the expression is
+\[
+ \chi_2(X)-4X\cos(\pi\alpha)\cos(2\pi\theta+\pi\alpha)
+       +1+2\cos(4\pi\theta+2\pi\alpha).
+\]
+For general $n$, put $j=n-r-s$ and
+$C_n(r,s)=u^{(n-1)(r-s)}g_{j+r,r}g_{j+s,s}$, with value zero
+when $j,r$ or $s$ is negative. In
+\[
+ D_n=(X-v(\theta+(n-1)\alpha))D_{n-1}-D_{n-2},
+\]
+use~\eqref{eq:chi} and compare the coefficients of
+$(-1)^{r+s}e((r-s)\theta)\chi_j$. The indices $r,s$ are determined
+by $n,j$ and $r-s$. We have to check that
+\begin{align*}
+ C_n(r,s)={}&C_{n-1}(r,s)+b_{j+1}^2C_{n-1}(r-1,s-1)\\
+ &+u^{2n-2}C_{n-1}(r-1,s)+u^{2-2n}C_{n-1}(r,s-1)\\
+ &-C_{n-2}(r-1,s-1).
+\end{align*}
+Put $d_1=b_{j+r}$, $f=b_{j+s}$ and $T=u^{s-r}$.
+If $d_1f=0$, then $j=0$ and either $r=0$ or $s=0$.
+Only the extreme Fourier term contributes, with coefficient
+$u^{\pm n(n-1)}=u^{\pm(2n-2)}u^{\pm(n-1)(n-2)}$ after the sign
+is removed. Otherwise, division of the right-hand side by $C_n(r,s)$
+gives
+\[
+ T\frac{b_j^2}{d_1f}+T b_rb_s
+ +u^{j+2s}\frac{b_r}{d_1}+u^{-j-2r}\frac{b_s}{f}
+ -T^2\frac{b_rb_s}{d_1f}.
+\]
+To check that this equals one, set $A=u^{j+s}$ and $B=u^{-j-r}$.
+Using
+\[
+ \begin{aligned}
+ d_1&=u^j b_r+u^{-r}b_j,& f&=u^{-j}b_s+u^s b_j,\\
+ u^s f-b_j&=A b_s,& u^{-r}d_1-b_j&=B b_r ,
+ \end{aligned}
+\]
+the difference from one multiplied by $d_1f$ becomes
+\[
+ b_r b_s(-1+Td_1f+A^2+B^2-T^2)=0 ,
+\]
+since $T=AB$ and $Td_1f=(A^2-1)(B^2-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:weyl}
+In the full-line representation of Lemma~\ref{lem:dos}, set
+$\HH=\HH_{1,\alpha,\theta}$ and $W_{a,b}=u^{-ab}U^aV^b$. Then
+\begin{equation}\label{eq:weyl}
+ \chi_n(\HH)=\sum_{r,s=0}^n g_{n,r}g_{n,s}W_{n-r-s,s-r}
+ \qquad(n\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The right-hand sides for $n=0,1$ are $I$ and $U+U^*+V+V^*$.
+For $n\ge2$ use $W_{a,b}W_{c,d}=u^{ad-bc}W_{a+c,b+d}$ in
+$\HH\chi_{n-1}(\HH)-b_{n-1}^2\chi_{n-2}(\HH)$.
+For the coefficient of $W_{n-r-s,s-r}$ the four terms from $\HH$
+come from $(r,s),(r-1,s-1),(r,s-1),(r-1,s)$, respectively.
+By the product definition,
+\[
+ \frac{g_{n-1,r}}{g_{n,r}}=\frac{b_{n-r}}{b_n},\qquad
+ \frac{g_{n-1,r-1}}{g_{n,r}}=\frac{b_r}{b_n},\qquad
+ \frac{g_{n-2,r-1}}{g_{n,r}}=\frac{b_rb_{n-r}}{b_{n-1}b_n}.
+\]
+The endpoint cases use $b_0=0$. After multiplication by
+$b_n^2/(g_{n,r}g_{n,s})$, the identity to verify is
+\[
+ \begin{aligned}
+ b_n^2={}&u^{s-r}b_{n-r}b_{n-s}+u^{r-s}b_rb_s\\
+ &+u^{-n+r+s}b_{n-r}b_s+u^{n-r-s}b_r b_{n-s}
+ -b_rb_{n-r}b_sb_{n-s}.
+ \end{aligned}
+\]
+To see this, subtract
+\[
+ b_n^2=(u^{-r}b_{n-r}+u^{n-r}b_r)
+       (u^s b_{n-s}+u^{-n+s}b_s)
+\]
+from the sum of the first four terms on the right. The result is
+\[
+ \ii b_rb_s\big(b_{r-s}+u^{-n+s}b_{n-r}-u^{n-r}b_{n-s}\big)
+ =b_rb_s b_{n-r}b_{n-s},
+\]
+where $b_{r-s}=u^{n-r}b_{n-s}-u^{n-s}b_{n-r}$. This proves the
+induction step.
+\end{proof}
+
+\begin{proposition}\label{prop:Mn}
+For every $n\ge0$,
+\begin{equation}\label{eq:Mn}
+ M_n\le\sum_{j+r+s=n}(j+1)B_j^2 B_{j+r}B_{j+s}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The identity $b_n=u^{-k}b_{n-k}+u^{n-k}b_k$ gives
+$g_{n,k}=u^{-k}g_{n-1,k}+u^{n-k}g_{n-1,k-1}$. For $n\ge1$ this gives
+\[
+ \sum_{k=0}^n g_{n,k}z^k
+ =(1+zu^{n-1})\sum_{k=0}^{n-1}g_{n-1,k}(z/u)^k
+ =\prod_{\ell=0}^{n-1}(1+zu^{2\ell-(n-1)}).
+\]
+The product formula holds also for $n=0$. Its maximum modulus on
+$|z|=1$ is $B_n$ since the initial phase runs over the circle. Parseval's identity gives
+$\sum_k|g_{n,k}|^2\le B_n^2$. For $x\in\Sigma_\alpha$,
+the spectral theorem and~\eqref{eq:weyl} yield
+\[
+ |\chi_n(x)|\le\|\chi_n(\HH)\|
+ \le\left(\sum_{k=0}^n|g_{n,k}|\right)^2
+ \le(n+1)B_n^2 .
+\]
+Thus for every such $x$ and every $\theta$,~\eqref{eq:dir} gives
+\[
+ |D_n(x,\theta)|\le\sum_{j+r+s=n}
+       (j+1)B_j^2 B_{j+r}B_{j+s}.
+\]
+Taking the supremum proves~\eqref{eq:Mn}.
+\end{proof}
+
+\section{From logarithmic potential to distance}\label{sec:dist}
+
+\begin{proposition}\label{prop:distance}
+Let $0<H\le1$ and suppose that for some $A\ge0$,
+\begin{equation}\label{eq:major}
+ B_n\le\exp(A+Hn/8)\qquad(n\ge0).
+\end{equation}
+If $G_\alpha(c)\ge H$ at a real point $c$, then
+\begin{equation}\label{eq:radius}
+ \dist(c,\Sigma_\alpha)\ge\frac{1}{\ee^{-H}\cM(\ee^{-H})}
+ \ge\ee^{H-4A}(1-\ee^{-H/2})^2(1-\ee^{-7H/8})^2
+ \ge\frac{H^4}{8}\ee^{-4A}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Substitution in~\eqref{eq:Mn} gives
+\[
+ M_n\le\ee^{4A}\sum_{j+r+s=n}(j+1)\ee^{H(4j+r+s)/8}.
+\]
+For $0\le y<\ee^{-H/2}$ it follows that
+\begin{equation}\label{eq:series}
+ \cM(y)\le\ee^{4A}
+ \sum_{j\ge0}(j+1)(y\ee^{H/2})^j
+ \left(\sum_{r\ge0}(y\ee^{H/8})^r\right)^2
+ =\frac{\ee^{4A}}{(1-y\ee^{H/2})^2(1-y\ee^{H/8})^2}.
+\end{equation}
+
+Choose $x\in\Sigma_\alpha$ with $|c-x|=\dist(c,\Sigma_\alpha)$.
+By multilinearity, the coefficient obtained by taking $(z-x)$
+on a set $F$ of diagonal positions is the principal minor on $F^c$.
+Writing $\mathcal I(F)$ for the nonempty consecutive components
+of $\{0,\ldots,n-1\}\setminus F$, we obtain
+\[
+ D_n(z,\theta)=\sum_{F\subseteq\{0,\ldots,n-1\}}(z-x)^{|F|}
+ \prod_{I\in\mathcal I(F)}D_{|I|}(x,\theta+\alpha\min I).
+\]
+For instance, deleting the site $l$ gives
+$D_l(x,\theta)D_{n-1-l}(x,\theta+(l+1)\alpha)$.
+With $k$ deletions the lengths before, between and after the deleted
+sites form a unique ordered $(k+1)$-tuple of nonnegative integers
+of sum $n-k$. Conversely each such tuple determines $F$.
+Since $M_0=1$, for every $\theta$ we have
+\[
+ |D_n(z,\theta)|\le\sum_{k=0}^n |z-x|^k
+ \sum_{\ell_0+\cdots+\ell_k=n-k}M_{\ell_0}\cdots M_{\ell_k}.
+\]
+Thus when $y|z-x|\cM(y)<1$,
+\begin{equation}\label{eq:cutseries}
+ \sum_{n\ge0} y^n\sup_\theta|D_n(z,\theta)|
+ \le \sum_{k\ge0}(y|z-x|)^k\cM(y)^{k+1}
+ =\frac{\cM(y)}{1-y|z-x|\cM(y)} .
+\end{equation}
+
+Set $y_0=\ee^{-H}$. Suppose that $y_0|c-x|\cM(y_0)<1$.
+By~\eqref{eq:series} and continuity we can fix
+$y_0<y<\ee^{-H/2}$ and then $\eta>0$ such that
+$y|c+\ii\eta-x|\cM(y)<1$. Let $K$ be the finite right-hand side
+of~\eqref{eq:cutseries} at $z=c+\ii\eta$. For each $\theta$,
+$|D_n(z,\theta)|\le Ky^{-n}$. Hence
+\[
+ \frac1n\int_0^1\log|D_n(z,\theta)|\,d\theta
+ \le-\log y+\frac{\log K}{n}.
+\]
+By~\eqref{eq:dirlimit} and $|c-t|\le|c+\ii\eta-t|$ for real $t$,
+\[
+ H\le G_\alpha(c)\le G_\alpha(c+\ii\eta)\le-\log y<H .
+\]
+This contradiction gives the first bound in~\eqref{eq:radius}.
+Substituting $y_0$ in~\eqref{eq:series} gives the second. Finally,
+$1-\ee^{-v}\ge v\ee^{-v/2}$ for $v\ge0$, so
+\[
+ \ee^H(1-\ee^{-H/2})^2(1-\ee^{-7H/8})^2
+ \ge\frac{49}{256}H^4\ee^{-3H/8}\ge H^4/8.\qedhere
+\]
+\end{proof}
+
+\subsection{A finite trigonometric majorant}
+
+\begin{lemma}\label{lem:trig}
+For integers $L\ge2$ and $n\ge0$,
+\[
+ \log B_n\le\frac{n\log 2}{L}
+          +\sum_{k=1}^{L-1}\frac{1}{k|\sin\pi k\alpha|}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<r<1$ let
+\[
+ P_r(t)=\frac{1-r^2}{|1-r\ee^{\ii t}|^2},\qquad
+ Q_r(t)=\frac{1-r^2}{(1+r^L)^2}
+        \left|\sum_{j=0}^{L-1}r^j\ee^{\ii jt}\right|^2.
+\]
+The geometric sum and $|1-r^L\ee^{\ii Lt}|\le1+r^L$ give
+$Q_r(t)\le P_r(t)$. Since
+$\partial_r\log|1-r\ee^{\ii t}|=(1-P_r(t))/(2r)$, we get
+\[
+ \log|1-\ee^{\ii t}|
+ \le\int_0^1\frac{1-Q_r(t)}{2r}\,dr
+ =\frac{\log2}{L}-\sum_{k=1}^{L-1} w_k\cos(kt),
+ \qquad
+ w_k=\int_0^1\frac{r^{k-1}(1-r^{2(L-k)})}{(1+r^L)^2}\,dr .
+\]
+Here the constant coefficient of $Q_r$ is $(1-r^L)/(1+r^L)$,
+and $0\le w_k\le1/k$. At $t\in2\pi\Z$ the inequality is automatic.
+For fixed $v\in\T$,
+\[
+ \begin{aligned}
+ \sum_{\ell=0}^{n-1}\log|2\sin\pi(v+\ell\alpha)|
+ &\le\frac{n\log 2}{L}
+ +\sum_{k=1}^{L-1}w_k
+ \left|\sum_{\ell=0}^{n-1}e(k(v+\ell\alpha))\right|\\
+ &\le\frac{n\log 2}{L}+\sum_{k=1}^{L-1}
+            \frac{1}{k|\sin\pi k\alpha|}.
+ \end{aligned}
+\]
+Taking the supremum over $v$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:directwidth} and Theorem~\ref{thm:A}]
+With $L$ as in~\eqref{eq:stopping}, Lemma~\ref{lem:trig}
+gives~\eqref{eq:major} with
+$A=\sum_{k=1}^{L-1}(k|\sin\pi k\alpha|)^{-1}$. Thus
+Proposition~\ref{prop:distance} yields~\eqref{eq:directwidth}.
+In particular a point $x\in\Sigma_\alpha$ cannot have
+$G_\alpha(x)>0$, since we could take $H=\min\{1,G_\alpha(x)\}$.
+By Lemma~\ref{lem:dos}, $G_\alpha=0$ on $\Sigma_\alpha$.
+
+For $c$ given by Corollary~\ref{cor:point}, take
+$H=\min\{1,\htlow(\alpha,m)\}>0$. By~\eqref{eq:directwidth},
+$c\notin\Sigma_\alpha$. Since $0<N_\alpha(c)<1$, the component
+containing $c$ is bounded. Both endpoints belong to the spectrum.
+The density of states has no atoms, so the IDS is constant on the
+closed interval between these endpoints. If two distinct gaps had
+this same value, the open interval between interior points of the
+two gaps would have zero measure and contain a spectral point,
+contrary to full support.
+
+The potential is upper semicontinuous by truncation of its kernel as
+in Lemma~\ref{lem:pass}. It attains a maximum on the closed gap.
+Its value is zero at both ends and at least $\htlow(\alpha,m)$ at $c$.
+The maximum is unique since
+$G_\alpha''(E)=-\int(E-t)^{-2}\,d\nu_\alpha(t)<0$ in the open gap.
+This proves~\eqref{eq:height}.
+\end{proof}
+
+\section{An estimate in terms of partial quotients}\label{sec:cf}
+
+Avila, Jitomirskaya, and Marx~\cite[Theorem 2.1]{AJM} obtained a
+uniform upper bound for the shifted products $B_{q_i}$ along a
+subsequence of convergent denominators. To estimate the entire
+series in~\eqref{eq:series} we need bounds for every length $n$,
+with a cost determined by a finite initial segment of the continued
+fraction. In this section replace $\alpha$ by $\{\alpha\}$, which
+leaves the absolute sine products unchanged. Write $p_i/q_i$ for
+the convergents and $F_1=F_2=1$, $F_{j+2}=F_{j+1}+F_j$.
+
+\begin{lemma}\label{lem:block}
+For all $i\ge0$,
+\begin{equation}\label{eq:block}
+ \log B_{q_i}
+ \le\log(2\pi)+3\frac{q_i}{q_{i+1}}
+      \sum_{\ell=0}^{i-1}\frac{1+\log a_{i-\ell}}{F_{\ell+1}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $q_i=1$ use $B_1=2$. Fix $q=q_i\ge2$ and put
+$h=q^2(\alpha-p_i/q)$, so $|h|\le q_i/q_{i+1}$.
+For $v\in\T$ consider the grid
+\[
+ v+\frac{q-1}{2}\left(\alpha-\frac{p_i}{q}\right)
+                  +\frac{jp_i}{q},\qquad 0\le j<q .
+\]
+Start at a grid point closest to zero and number the points in
+positive order. If $j_r$ is the original index of grid point $r$,
+then for some $|\zeta|\le1/2$,
+\[
+ v+j_r\alpha=
+ \frac{r+\zeta+h(j_r-(q-1)/2)/q}{q}\pmod1,
+ \qquad 0\le r<q .
+\]
+The numerator differs from $r$ by less than one. The factor for
+$r=0$ is at most $2\pi/q$. For $1\le r<q$ the displayed representative
+belongs to $(0,1)$, where $x\mapsto\log(2\sin\pi x)$ is concave.
+Its tangent at $r/q$ has slope $\pi\cot(\pi r/q)$. Using
+\[
+ \prod_{r=1}^{q-1}2\sin(\pi r/q)=q,\qquad
+ \sum_{r=1}^{q-1}\cot(\pi r/q)=0
+\]
+and pairing $r$ with $q-r$, we obtain
+\begin{equation}\label{eq:cot}
+ \sum_{j=0}^{q-1}\log|2\sin\pi(v+j\alpha)|
+ \le\log(2\pi)+h\sum_{r=1}^{M}w_r\,\frac{j_r-j_{q-r}}q,
+ \qquad M=\left\lfloor\frac{q-1}{2}\right\rfloor ,
+\end{equation}
+where $w_r=(\pi/q)\cot(\pi r/q)$ for $1\le r\le M$ and $w_r=0$
+for $r>M$. These weights decrease and $0\le w_r\le1/r$.
+If a sine vanishes, the bound holds with left-hand side $-\infty$.
+
+Since $p_iq_{i-1}-p_{i-1}q_i=\pm1$, there is a choice
+$\eta=\pm q_{i-1}/q_i$ such that
+\[
+ j_r/q=\{j_0/q+r\eta\},\qquad j_{q-r}/q=\{j_0/q-r\eta\}.
+\]
+The recurrence for $q_i$ gives $|\eta|=[0;a_i,\ldots,a_1]$.
+Denote the successive denominators of this finite expansion by
+$Q_0=1,\ldots,Q_i=q$, allowing a final partial quotient one.
+
+We claim that for $0\le\ell<i$ and every $\xi\in\R$,
+\begin{equation}\label{eq:saw}
+ \left|\sum_{j=0}^{Q_\ell-1}
+    \left(\{\xi\pm j\eta\}-\tfrac12\right)\right|\le\tfrac32 .
+\end{equation}
+For the corresponding signed convergent $b/Q_\ell$ to the step
+$\pm\eta$, the centered sum on the rational grid equals
+$\{Q_\ell\xi\}-1/2$. The displacement of point $j$ before reduction
+modulo one is $j(\pm\eta-b/Q_\ell)$, of modulus at most
+$j/(Q_\ell Q_{\ell+1})$. All displacements have the same weak sign,
+each has modulus less than $1/Q_\ell$, and the sum of the moduli is
+at most $(Q_\ell-1)/(2Q_{\ell+1})<1/2$. At most one point crosses
+an integer. Its correction has sign opposite to the displacement,
+so the sum changes by at most one. This proves~\eqref{eq:saw}.
+
+For $1\le R<q$, greedily decompose $R$ into lengths $Q_\ell$,
+taking the larger index in a tie. When the algorithm reaches
+$Q_\ell$ the remainder is less than
+$Q_{\ell+1}=a_{i-\ell}Q_\ell+Q_{\ell-1}$, with $Q_{-1}=0$.
+Thus the number of blocks of length $Q_\ell$ is at most
+$\min\{a_{i-\ell},\lfloor R/Q_\ell\rfloor\}$.
+Absorbing each starting point into $\xi$ in~\eqref{eq:saw} gives
+\[
+ \left|\sum_{r=1}^R\frac{j_r-j_{q-r}}q\right|
+ \le3\sum_{\ell=0}^{i-1}\sum_{k=1}^{a_{i-\ell}}
+                       \mathbf1_{\{R\ge kQ_\ell\}} .
+\]
+By summation by parts,
+\[
+ \begin{aligned}
+ \left|\sum_{r=1}^M w_r\frac{j_r-j_{q-r}}q\right|
+ &\le \sum_{R=1}^{M}(w_R-w_{R+1})
+             \left|\sum_{r=1}^R\frac{j_r-j_{q-r}}q\right|\\
+ &\le3\sum_{\ell=0}^{i-1}\sum_{k=1}^{a_{i-\ell}}w_{kQ_\ell}
+ \le3\sum_{\ell=0}^{i-1}\frac{1+\log a_{i-\ell}}{Q_\ell}.
+ \end{aligned}
+\]
+Substituting this bound and $Q_\ell\ge F_{\ell+1}$ in~\eqref{eq:cot}
+and taking the supremum over $v$ proves~\eqref{eq:block}.
+\end{proof}
+
+\begin{proposition}\label{prop:cf}
+For every $N\ge1$ and every $n\ge0$,
+\begin{equation}\label{eq:cf}
+ \log B_n\le14 S_N+14n/q_N .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $n=\sum_{i\ge0}d_iq_i$ by the same greedy algorithm.
+Then $0\le d_i\le a_{i+1}$ and $d_iq_i/q_{i+1}\le1$.
+For fixed $v$, on each consecutive block of length $q_i$ the
+sine product is at most $B_{q_i}$. Hence
+$\log B_n\le\sum_i d_i\log B_{q_i}$. In~\eqref{eq:block}
+the terms with $j=i-\ell\le N$ contribute at most
+\[
+ 3\sum_{j=1}^N(1+\log a_j)
+ \sum_{i\ge j}\frac{d_i q_i}{q_{i+1}F_{i-j+1}}
+ \le 12 S_N ,
+\]
+since $F_{\ell+1}\ge 2^{\lfloor\ell/2\rfloor}$ and
+$1+\log a_j\le a_j$. The constant terms for $i<N$ add up to at
+most $S_N\log(2\pi)$.
+
+For each $i\ge N$ we have $a_j\le q_i/q_N$ whenever $N<j\le i$.
+The constant and all remaining terms per block of length $q_i$
+satisfy
+\[
+ \log(2\pi)+3\frac{q_i}{q_{i+1}}
+ \sum_{j=N+1}^{i}\frac{1+\log a_j}{F_{i-j+1}}
+ \le\log(2\pi)+12(1+\log(q_i/q_N))
+ \le14q_i/q_N .
+\]
+Consequently
+$\log B_n\le(12+\log(2\pi))S_N+14\sum_{i\ge N}d_iq_i/q_N$,
+which gives~\eqref{eq:cf}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cfwidth}]
+For $N$ in~\eqref{eq:stopping}, $14/q_N\le H/8$.
+By~\eqref{eq:cf}, Proposition~\ref{prop:distance} applies with $A=14 S_N$,
+giving $2\dist(c,\Sigma_\alpha)\ge H^4\ee^{-56S_N}/4$.
+Since $H\ge112/q_N$ and
+$q_N\le\prod_{j=1}^N(1+a_j)\le2^{S_N}$,
+\[
+ \frac{H^4}4\,\ee^{-56S_N}
+ \ge\frac{112^4}4\,\ee^{-(56+4\log2)S_N}\ge\ee^{-60S_N}.
+\]
+This completes the proof of Theorem~\ref{thm:B}.
+\end{proof}
+
+\subsection{An example}
+
+Take $\alpha=(\sqrt5-1)/2$ and $m=2$. The bounds
+$0.618<\alpha<0.619$ give
+\[
+ d=\min_{1\le k\le6}\normT{k\alpha}=5\alpha-3>0.09,\qquad
+ \gamma=2\alpha-1>0.236 .
+\]
+Using $|\sin\pi\alpha|\le1$, $\pi<22/7$ and $\ee<2.72$ in
+\eqref{eq:heightformula}, we obtain
+\[
+ \htlow(\alpha,2)>
+ \frac{(0.09\cdot0.236/1000)^2}{22\cdot 2.72}>7\cdot10^{-12}.
+\]
+All partial quotients are one. For $H=7\cdot10^{-12}$,
+\[
+ q_{63}=10610209857723<112/H<17167680177565=q_{64}.
+\]
+Thus~\eqref{eq:cfwidth} gives $W_2\ge\exp(-3840)$. For comparison,
+the two certified interior points in~\cite[Table 1]{FP} give
+$W_2>0.29913130646$. Thus the bound from the label and the frequency alone is far
+from the scale of this gap.
+
+\section{Frequencies with bounded arithmetic means}\label{sec:subexp}
+
+We use a finite-matrix comparison between a subcritical gap and the
+critical potential at the same IDS value. This also follows from
+the monotonicity and continuation theorems of
+Borgnia and Faust~\cite[Theorems 3.6 and 3.10]{BF}.
+We give a proof using Proposition~\ref{prop:mono} so that the only
+additional spectral input for Theorem~\ref{thm:C} is the subcritical
+width estimate.
+
+\begin{lemma}\label{lem:transfer}
+Let $0<\lambda<1$, let $\alpha$ be irrational and let $(a,b)$ be a
+bounded gap of $\Sigma_{\lambda,\alpha}$ with
+$N_{\lambda,\alpha}((a+b)/2)=\{m\alpha\}$. Then
+\begin{equation}\label{eq:transfer}
+ h_m\ge G_{\lambda,\alpha}((a+b)/2)
+     \ge\frac{\log4}{4\pi}(b-a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $t=(a+b)/2$. The second inequality follows from
+Lemma~\ref{lem:circle} with radius $(b-a)/2\le4$ and parameter $4$.
+For the first, choose any reduced $\beta_k=P_k/Q_k\to\alpha$.
+We show that all sufficiently large $K_\lambda$ along this sequence
+have no eigenvalues in a fixed neighborhood of $t$.
+
+Indeed, suppose along a subsequence there are eigenvalues $t_k\to t$.
+For a unit eigenvector $f_0$ of $V$ with eigenvalue $e(\theta_k)$,
+the basis $f_j=(U^*)^j f_0$, $0\le j<Q_k$, diagonalizes $V$ with
+entries $e(\theta_k+j\beta_k)$. In this basis an eigenvector of
+$K_\lambda$ extends to a solution of
+\[
+ u_{j+1}+u_{j-1}+\lambda v(\theta_k+j\beta_k)u_j=t_k u_j
+\]
+on $\Z$ with a boundary multiplier of modulus one. Translate an index
+of maximal modulus to zero, absorb the translation into $\theta_k$,
+and normalize to $u_0=1$. Then $|u_j|\le1$ for every $j$.
+By compactness of $\T$ and a diagonal subsequence, the phases and
+all coordinates converge. The limit is a bounded nonzero solution
+of~\eqref{eq:amo} at energy $t$ and some phase. If it is square
+summable, $t$ is an eigenvalue. Otherwise the restrictions to
+$[-n,n]$, extended by zero, have norms tending to infinity and
+residuals of norm at most two. Normalizing gives approximate
+eigenvectors. Either case contradicts $t\notin\Sigma_{\lambda,\alpha}$.
+
+Let $j_k$ count the eigenvalues of $K_\lambda$ below $t$ at frequency $\beta_k$.
+By Lemma~\ref{lem:dos}, $j_k/Q_k\to\{m\alpha\}\in(0,1)$, so eventually
+$1\le j_k<Q_k$. The uniform exclusion just proved allows us to replace
+$\log|t-x|$ by a bounded continuous truncation on $[-4,4]$ without
+altering either integral. Hence
+\[
+ \liminf_k L_{j_k}(1)\ge\liminf_k L_{j_k}(\lambda)
+ \ge\lim_k Q_k^{-1}\log|P_\lambda(t)|=G_{\lambda,\alpha}(t)>0.
+\]
+By Lemma~\ref{lem:pass} there is a real energy at coupling one
+with the same IDS value and potential at least $G_{\lambda,\alpha}(t)$. By
+Theorems~\ref{thm:A} and~\ref{thm:B} it belongs to the critical
+$m$th gap. This proves~\eqref{eq:transfer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Set $H=\min\{1,h_m\}$. Since $q_n\ge F_{n+1}\ge2^{\lfloor n/2\rfloor}$,
+the first index $N$ in~\eqref{eq:stopping} satisfies
+\[
+ N\le 2\left\lceil\log_2(112/H)\right\rceil+1
+ \le 3+\frac{2\log(112/H)}{\log2}.
+\]
+At the maximum point of the gap,~\eqref{eq:cfwidth} gives
+\[
+ W_m\ge\ee^{-60 S_N}\ge\ee^{-60KN}
+ \ge\ee^{-180K}(H/112)^{120K/\log2},
+\]
+as asserted in~\eqref{eq:power}.
+
+The hypothesis on $S_n$ implies
+$q_{i+1}\le (K(i+1)+1)q_i\le C_K q_i^2$ since $q_i\ge F_{i+1}$.
+For $k\ge1$ take the largest $i$ with $q_i\le k$.
+By the best approximation property and the convergent error bounds,
+\[
+ \normT{k\alpha}\ge\normT{q_i\alpha}>
+ \frac1{q_i+q_{i+1}}\ge\frac1{(1+C_K)k^2}.
+\]
+Thus $\alpha$ is Diophantine. By Leguil, You, Zhao, and
+Zhou~\cite[Theorem 1.1]{LYZZ}, there is an absolute $\xi>1$ such
+that for each fixed $0<\lambda<1$ the subcritical gap of label $m$
+has width
+\[
+ W_m(\lambda)\ge c(\lambda,\alpha)\lambda^{\xi |m|}
+ \qquad (m\ne0),
+\]
+where $c(\lambda,\alpha)>0$. By~\eqref{eq:transfer},
+\[
+ \min\{1,h_m\}\ge
+ \min\left\{1,\frac{\log4}{4\pi}c(\lambda,\alpha)\right\}
+ \lambda^{\xi|m|}.
+\]
+For fixed $\lambda$, substitution in~\eqref{eq:power} gives
+\[
+ \liminf_{|m|\to\infty}\frac{\log W_m}{|m|}
+ \ge\frac{120K}{\log2}\,\xi\log\lambda .
+\]
+Let $\lambda\uparrow1$. The reverse upper bound follows from
+$W_m\le8$. No uniformity in $c(\lambda,\alpha)$ is needed.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{AJ}
+A.~Avila and S.~Jitomirskaya,
+\href{https://doi.org/10.4007/annals.2009.170.303}{The Ten Martini problem},
+\emph{Ann. of Math.} (2) \textbf{170} (2009), 303--342.
+
+\bibitem{AJM}
+A.~Avila, S.~Jitomirskaya, and C.~A.~Marx,
+Spectral theory of extended Harper's model and a question by
+Erd\H{o}s and Szekeres, \arxivref{1602.05111}.
+
+\bibitem{AYZ}
+A.~Avila, J.~You, and Q.~Zhou,
+Dry Ten Martini problem in the non-critical case, \arxivref{2306.16254}.
+
+\bibitem{BF}
+D.~S.~Borgnia and M.~Faust,
+The Dry Ten Martini problem at criticality,
+version 3, October 2026, \arxivref{2112.06869v3}.
+
+\bibitem{DF}
+D.~Damanik and J.~Fillman,
+Gap labelling for discrete one-dimensional ergodic Schr\"odinger
+operators, \arxivref{2203.03696}.
+
+\bibitem{FP}
+J.-L.~Figueras and J.~Puig,
+\href{https://doi.org/10.1016/j.cnsns.2025.109407}{Computer validation of
+open gaps for the almost Mathieu operator with critical coupling},
+\emph{Commun. Nonlinear Sci. Numer. Simul.} \textbf{152} (2026), 109407.
+Table numbering refers to \arxivref{2410.18536}.
+
+\bibitem{HKS}
+B.~Helffer, P.~Kerdelhu\'e, and J.~Sj\"ostrand,
+\href{https://doi.org/10.24033/msmf.349}{Le papillon de Hofstadter revisit\'e},
+\emph{M\'em. Soc. Math. France} (N.S.) \textbf{43} (1990).
+
+\bibitem{JKK}
+S.~Jitomirskaya, L.~Konstantinov, and I.~Krasovsky,
+\href{https://doi.org/10.4171/JST/392}{On the spectrum of critical
+almost Mathieu operators in the rational case},
+\emph{J. Spectr. Theory} \textbf{12} (2022), 11--21.
+
+\bibitem{LYZZ}
+M.~Leguil, J.~You, Z.~Zhao, and Q.~Zhou,
+Asymptotics of spectral gaps of quasi-periodic Schr\"odinger operators,
+\emph{Camb. J. Math.} \textbf{12} (2024), 753--830.
+See also \arxivref{1712.04700}.
+
+\end{thebibliography}
+\end{document}
